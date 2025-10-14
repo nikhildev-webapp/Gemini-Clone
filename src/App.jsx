@@ -1,14 +1,14 @@
-import React from 'react'
-import Sidebar from './Components/Sidebar/Sidebar'
-import Main from './Components/Sidebar/Main/Main'
+import React from "react";
+import { AppProvider } from "./context/Context";
+import Main from "./Components/Sidebar/Main/Main";
 
-const App = () => {
+
+function App() {
   return (
-    <>
-      <Sidebar />
-     <Main/> 
-    </>
-  )
+    <AppProvider>
+        <Main/>      
+    </AppProvider>
+  );
 }
 
-export default App
+export default App;

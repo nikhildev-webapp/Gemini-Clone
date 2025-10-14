@@ -1,12 +1,12 @@
-// import { StrictMode } from "react";
+import React from "react";
 import { createRoot } from "react-dom/client";
-import App from "./App.jsx";
-import "./index.css";
-import ContextProvider from "./context/context.jsx";
+import App from "./App";
+import "./index.css"; // optional - if your repo already has global styles
 
-
-createRoot(document.getElementById("root")).render(
-  <ContextProvider>
+const container = document.getElementById("root");
+const root = createRoot(container);
+root.render(
+  <React.StrictMode>
     <App />
-  </ContextProvider>
+  </React.StrictMode>
 );
