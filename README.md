@@ -15,7 +15,7 @@ For production, set `GEMINI_API_KEY` as a server-side secret and run `npm run bu
 
 If a key was previously configured with a `VITE_` prefix, revoke it in Google AI Studio and replace it with a new server-side key; previously built client bundles may have exposed it.
 
-Temporary Gemini 429/503 responses are retried twice with bounded exponential backoff. If Gemini remains unavailable, the chat shows a retry action. The chat API is limited to 20 requests per minute per IP.
+Temporary Gemini 503 responses are retried twice with bounded exponential backoff. Gemini 429 quota/rate-limit responses are returned without an automatic retry to avoid consuming more quota; check the project's Gemini API usage and billing. The chat API is limited to 20 requests per minute per IP.
 
 ## Validation
 

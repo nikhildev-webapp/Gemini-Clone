@@ -78,7 +78,7 @@ app.post("/api/chat", chatRateLimit, async (request, response) => {
       break;
     } catch (error) {
       const upstreamStatus = Number(error?.status);
-      const temporaryFailure = upstreamStatus === 429 || upstreamStatus === 503;
+      const temporaryFailure = upstreamStatus === 503;
 
       if (temporaryFailure && attempt < maxAttempts - 1) {
         const retryDelayMs = 1000 * (2 ** attempt);
@@ -93,7 +93,7 @@ app.post("/api/chat", chatRateLimit, async (request, response) => {
         : 502;
       const retryable = status === 429 || status === 503 || status >= 500;
       const message = status === 429
-        ? "Gemini is receiving too many requests. Wait a moment, then try again."
+        ? "Gemini's API quota or rate limit was reached. Check this project's Gemini API usage and billing; for a per-minute limit, wait before trying again."
         : status === 503 || status >= 500
           ? "Gemini is temporarily busy or unavailable. Please try again in a moment."
           : status === 401 || status === 403
@@ -103,7 +103,7 @@ app.post("/api/chat", chatRateLimit, async (request, response) => {
               : "Gemini couldn't process the request. Check the prompt and try again.";
 
       console.error(`Gemini API request failed with status ${status}.`);
-      if (status === 429 || status === 503) {
+      if (status === 503) {
         response.set("Retry-After", "2");
       }
       return response.status(status).json({ error: message, retryable });
